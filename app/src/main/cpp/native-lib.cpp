@@ -529,6 +529,7 @@ Java_org_fcitx_fcitx5_android_core_Fcitx_startupFcitx(
 
     const std::string lang_ = fcitx::stringutils::split(*locale_, ":")[0];
     const std::string config_home = fcitx::stringutils::joinPath(*extData_, "config");
+    const std::string bundled_config_dir = fcitx::stringutils::joinPath(*appData_, "etc", "fcitx5");
     const std::string data_home = fcitx::stringutils::joinPath(*extData_, "data");
     const std::string usr_share = fcitx::stringutils::joinPath(*appData_, "usr", "share");
     const std::string locale_dir = fcitx::stringutils::joinPath(usr_share, "locale");
@@ -562,6 +563,8 @@ Java_org_fcitx_fcitx5_android_core_Fcitx_startupFcitx(
     setenv("XDG_DATA_DIRS", usr_share.c_str(), 1);
     // user StandardPath::Type::PkgConfig
     setenv("FCITX_CONFIG_HOME", config_home.c_str(), 1);
+    // Packaged defaults are searched after the user's config directory.
+    setenv("FCITX_CONFIG_DIRS", bundled_config_dir.c_str(), 1);
     // user StandardPath::Type::PkgData
     setenv("FCITX_DATA_HOME", data_home.c_str(), 1);
     // system StandardPath::Type::Addon

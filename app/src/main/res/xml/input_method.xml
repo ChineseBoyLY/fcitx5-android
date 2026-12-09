@@ -7,10 +7,12 @@
     android:supportsInlineSuggestions="true"
     android:supportsSwitchingToNextInputMethod="true"
     tools:targetApi="30">
+    <!-- Match the dynamically registered Pinyin subtype so Android keeps it selected on startup. -->
     <subtype
         android:icon="@mipmap/ic_launcher"
+        android:imeSubtypeExtraValue="pinyin"
         android:imeSubtypeMode="keyboard"
-        android:isAsciiCapable="true"
         android:label="@string/app_name"
-        android:overridesImplicitlyEnabledSubtype="true" />
+        android:overridesImplicitlyEnabledSubtype="true"
+        android:subtypeId="-988136023" />
 </input-method>
