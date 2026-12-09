@@ -55,6 +55,10 @@ class StatusAreaWindow : InputWindow.ExtendedInputWindow<StatusAreaWindow>(),
 
     private val editorInfoInspector by AppPrefs.getInstance().internal.editorInfoInspector
 
+    private val showSettingsControls by lazy {
+        context.resources.getBoolean(R.bool.show_status_area_settings_controls)
+    }
+
     private val staticEntries by lazy {
         arrayOf(
             StatusAreaEntry.Android(
@@ -173,10 +177,12 @@ class StatusAreaWindow : InputWindow.ExtendedInputWindow<StatusAreaWindow>(),
     }
 
     override fun onStatusAreaUpdate(actions: Array<Action>) {
-        adapter.entries = arrayOf(
-            *staticEntries,
-            *Array(actions.size) { StatusAreaEntry.fromAction(actions[it]) }
-        )
+        val actionEntries = Array<StatusAreaEntry>(actions.size) { StatusAreaEntry.fromAction(actions[it]) }
+        adapter.entries = if (showSettingsControls) {
+            arrayOf(*staticEntries, *actionEntries)
+        } else {
+            actionEntries
+        }
     }
 
     override fun onCreateView() = view
@@ -200,11 +206,13 @@ class StatusAreaWindow : InputWindow.ExtendedInputWindow<StatusAreaWindow>(),
             if (editorInfoInspector) {
                 add(editorInfoButton, lParams(dp(40), dp(40)))
             }
-            add(settingsButton, lParams(dp(40), dp(40)))
+            if (showSettingsControls) {
+                add(settingsButton, lParams(dp(40), dp(40)))
+            }
         }
     }
 
-    override fun onCreateBarExtension() = barExtension
+    override fun onCreateBarExtension() = if (editorInfoInspector || showSettingsControls) barExtension else null
 
     override fun onAttached() {
         fcitx.launchOnReady {
